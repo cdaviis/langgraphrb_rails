@@ -1,0 +1,101 @@
+<%% content_for :title, "<%= class_name %>" %>
+
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-md-8 offset-md-2">
+      <div class="card">
+        <div class="card-header">
+          <h2><%= class_name %></h2>
+        </div>
+        <div class="card-body">
+          <div id="messages-container" class="mb-4">
+            <div class="system-message">
+              <p>Welcome to <%= class_name %>. How can I help you today?</p>
+            </div>
+            
+            <div id="message-history">
+              <%% if @state && @state[:messages] %>
+                <%% @state[:messages].each do |message| %>
+                  <div class="message <%%= message[:role] %>">
+                    <p><%%= message[:content] %></p>
+                  </div>
+                <%% end %>
+              <%% end %>
+            </div>
+          </div>
+          
+          <%%= form_with url: <%= plural_table_name %>_path, method: :post, id: "message-form", data: { remote: true } do |f| %>
+            <div class="form-group">
+              <%%= f.text_area :message, class: "form-control", placeholder: "Type your message here...", rows: 3 %>
+            </div>
+            <div class="form-group">
+              <%%= f.submit "Send", class: "btn btn-primary" %>
+            </div>
+          <%% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  #messages-container {
+    max-height: 400px;
+    overflow-y: auto;
+    border: 1px solid #e0e0e0;
+    border-radius: 5px;
+    padding: 10px;
+  }
+  
+  .message {
+    margin-bottom: 10px;
+    padding: 10px;
+    border-radius: 5px;
+  }
+  
+  .user {
+    background-color: #f0f0f0;
+    text-align: right;
+  }
+  
+  .assistant {
+    background-color: #e3f2fd;
+  }
+  
+  .system-message {
+    background-color: #f5f5f5;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    font-style: italic;
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('message-form');
+    const messagesContainer = document.getElementById('message-history');
+    
+    form.addEventListener('ajax:success', function(event) {
+      const [data, status, xhr] = event.detail;
+      
+      // Add user message to the UI
+      const userMessage = document.createElement('div');
+      userMessage.className = 'message user';
+      userMessage.innerHTML = '<p>' + form.elements['message'].value + '</p>';
+      messagesContainer.appendChild(userMessage);
+      
+      // Add assistant response to the UI
+      const assistantMessage = document.createElement('div');
+      assistantMessage.className = 'message assistant';
+      assistantMessage.innerHTML = '<p>' + data.response + '</p>';
+      messagesContainer.appendChild(assistantMessage);
+      
+      // Clear the form
+      form.elements['message'].value = '';
+      
+      // Scroll to bottom
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    });
+  });
+</script>

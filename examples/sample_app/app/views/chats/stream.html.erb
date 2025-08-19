@@ -1,0 +1,25 @@
+<%% content_for :title, "Streaming Chat" %>
+
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-md-8 offset-md-2">
+      <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h2>Streaming Chat</h2>
+          <%%= link_to "Back to All Chats", chats_path, class: "btn btn-sm btn-outline-secondary" %>
+        </div>
+        <div class="card-body">
+          <%%= langgraph_streaming_chat_interface(
+            container_id: 'streaming-chat',
+            placeholder: 'Type your message and see responses in real-time...',
+            submit_text: 'Send',
+            stream_path: stream_chats_path
+          ) %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%%= stylesheet_link_tag 'langgraphrb_rails' %>
+<%%= javascript_include_tag 'langgraphrb_rails' %>

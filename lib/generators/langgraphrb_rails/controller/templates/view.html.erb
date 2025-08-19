@@ -1,0 +1,112 @@
+<%% content_for :title, "<%= class_name %> - <%= action.titleize %>" %>
+
+<div class="container mt-4">
+  <h1><%= class_name %> - <%= action.titleize %></h1>
+  
+  <%% if local_assigns[:notice] %>
+    <div class="alert alert-success"><%%= notice %></div>
+  <%% end %>
+  
+<% if action == "index" -%>
+  <div class="card">
+    <div class="card-header">
+      <h2>Recent Graph Runs</h2>
+    </div>
+    <div class="card-body">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Status</th>
+            <th>Current Node</th>
+            <th>Created</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <%% @runs.each do |run| %>
+            <tr>
+              <td><%%= run.id %></td>
+              <td><%%= run.status %></td>
+              <td><%%= run.current_node %></td>
+              <td><%%= run.created_at.to_s(:short) %></td>
+              <td>
+                <%%= link_to "View", <%= singular_table_name %>_path(run), class: "btn btn-sm btn-primary" %>
+              </td>
+            </tr>
+          <%% end %>
+        </tbody>
+      </table>
+      
+      <%%= link_to "New Run", { action: :new }, class: "btn btn-success" if respond_to?(:new) %>
+    </div>
+  </div>
+<% elsif action == "show" -%>
+  <div class="card">
+    <div class="card-header">
+      <h2>Graph Run #<%%= @run.id %></h2>
+    </div>
+    <div class="card-body">
+      <dl class="row">
+        <dt class="col-sm-3">Status</dt>
+        <dd class="col-sm-9"><%%= @run.status %></dd>
+        
+        <dt class="col-sm-3">Graph</dt>
+        <dd class="col-sm-9"><%%= @run.graph %></dd>
+        
+        <dt class="col-sm-3">Current Node</dt>
+        <dd class="col-sm-9"><%%= @run.current_node %></dd>
+        
+        <dt class="col-sm-3">Created</dt>
+        <dd class="col-sm-9"><%%= @run.created_at %></dd>
+        
+        <dt class="col-sm-3">Updated</dt>
+        <dd class="col-sm-9"><%%= @run.updated_at %></dd>
+        
+        <%% if @run.error.present? %>
+          <dt class="col-sm-3">Error</dt>
+          <dd class="col-sm-9"><%%= @run.error %></dd>
+        <%% end %>
+      </dl>
+      
+      <h3>State</h3>
+      <pre><%%= JSON.pretty_generate(@run.state) %></pre>
+      
+      <h3>Context</h3>
+      <pre><%%= JSON.pretty_generate(@run.context) %></pre>
+      
+      <%%= link_to "Back", <%= plural_table_name %>_path, class: "btn btn-secondary" %>
+    </div>
+  </div>
+<% elsif action == "new" || action == "edit" -%>
+  <div class="card">
+    <div class="card-header">
+      <h2><%= action.titleize %> <%= class_name %></h2>
+    </div>
+    <div class="card-body">
+      <%%= form_with(url: <%= action == "new" ? plural_table_name %>_path : <%= singular_table_name %>_path, method: <%= action == "new" ? ":post" : ":patch" %>) do |form| %>
+        <div class="form-group">
+          <%%= form.label :input, "Input" %>
+          <%%= form.text_area :input, class: "form-control", rows: 5 %>
+        </div>
+        
+        <div class="form-group mt-3">
+          <%%= form.submit "Submit", class: "btn btn-primary" %>
+          <%%= link_to "Cancel", <%= plural_table_name %>_path, class: "btn btn-secondary" %>
+        </div>
+      <%% end %>
+    </div>
+  </div>
+<% else -%>
+  <div class="card">
+    <div class="card-header">
+      <h2><%= action.titleize %></h2>
+    </div>
+    <div class="card-body">
+      <p>TODO: Implement <%= action %> view</p>
+      
+      <%%= link_to "Back", <%= plural_table_name %>_path, class: "btn btn-secondary" %>
+    </div>
+  </div>
+<% end -%>
+</div>

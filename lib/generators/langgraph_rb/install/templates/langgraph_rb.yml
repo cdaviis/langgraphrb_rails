@@ -1,0 +1,45 @@
+# LangGraphRB Configuration
+# This file contains configuration settings for LangGraphRB in your Rails application
+
+default: &default
+  # Store configuration
+  store:
+    adapter: memory  # Options: memory, redis, active_record
+    # Redis configuration (if using redis adapter)
+    # redis_url: <%= ENV.fetch('REDIS_URL', 'redis://localhost:6379/0') %>
+    # redis_namespace: langgraph_rb
+    
+    # ActiveRecord configuration (if using active_record adapter)
+    # model: GraphState  # The model class to use for persistence
+    # ttl: 86400         # Optional TTL in seconds for cleanup
+  
+  # Observer configuration
+  observers:
+    # Enable logging observer
+    logger: true
+    # Enable structured observer
+    structured: false
+
+development:
+  <<: *default
+
+test:
+  <<: *default
+
+production:
+  <<: *default
+  # In production, you might want to use Redis or ActiveRecord for persistence
+  store:
+    adapter: redis
+    redis_url: <%= ENV.fetch('REDIS_URL', 'redis://localhost:6379/0') %>
+    redis_namespace: langgraph_rb
+    
+    # Alternatively, use ActiveRecord for persistence
+    # adapter: active_record
+    # model: GraphState
+    # ttl: 604800  # 7 days
+  
+  # Enable structured observer in production for better monitoring
+  observers:
+    logger: true
+    structured: true

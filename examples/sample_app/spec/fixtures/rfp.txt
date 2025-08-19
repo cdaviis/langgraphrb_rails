@@ -1,0 +1,33 @@
+REQUEST FOR PROPOSAL: AI-Powered Document Processing System
+
+OVERVIEW:
+Our organization is seeking proposals for an AI-powered document processing system that can automatically extract, classify, and analyze information from various document types including invoices, contracts, and reports.
+
+REQUIREMENTS:
+1. Automated document classification
+2. Text extraction with high accuracy (>95%)
+3. Entity recognition for names, dates, amounts, and custom fields
+4. Integration with existing document management system
+5. User-friendly interface for reviewing and correcting AI predictions
+6. Secure handling of sensitive information
+7. Scalable to process 10,000+ documents per day
+8. Comprehensive audit trail and reporting
+
+TIMELINE:
+- RFP Responses Due: September 15, 2025
+- Vendor Selection: October 1, 2025
+- Project Kickoff: October 15, 2025
+- Initial Deployment: January 15, 2026
+- Full Implementation: March 1, 2026
+
+BUDGET:
+The budget range for this project is $250,000 - $400,000, including implementation and first-year support.
+
+EVALUATION CRITERIA:
+- Technical capability (40%)
+- Cost (25%)
+- Implementation timeline (15%)
+- Experience with similar projects (10%)
+- Support and maintenance options (10%)
+
+Please submit your proposal by email to rfp@example.com by September 15, 2025.

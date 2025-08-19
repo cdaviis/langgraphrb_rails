@@ -1,0 +1,45 @@
+===============================================================================
+
+LangGraphRB Rails Integration
+============================
+
+Your LangGraphRB Rails integration has been successfully installed!
+
+Next steps:
+
+1. Review the configuration in config/langgraph_rb.yml and adjust as needed
+
+2. Check out the example graph in app/graphs/example_graph.rb
+
+3. Create your own graphs in the app/graphs directory
+
+4. Use your graphs in your controllers like this:
+
+   ```ruby
+   # In a controller action
+   def chat
+     user_input = params[:message]
+     result = ExampleGraph.invoke(input: user_input)
+     render json: { response: result[:response] }
+   end
+   ```
+
+5. For streaming responses, use:
+
+   ```ruby
+   # In a controller action with Turbo Streams or ActionCable
+   def stream_chat
+     ExampleGraph.stream(input: params[:message]) do |step_result|
+       # Send step_result to the client via ActionCable or Turbo Streams
+       if step_result[:completed]
+         # Final result
+       else
+         # Intermediate result
+       end
+     end
+   end
+   ```
+
+For more information, visit: https://github.com/cdaviis/langgraphrb_rails
+
+===============================================================================

@@ -1,0 +1,33 @@
+source 'https://rubygems.org'
+git_source(:github) { |repo| "https://github.com/#{repo}.git" }
+
+ruby '3.0.0'
+
+# Rails
+gem 'rails', '~> 7.1.0'
+gem 'pg', '~> 1.1'
+gem 'puma', '~> 5.0'
+
+# LangGraphRB gems
+# For development/testing with local paths, uncomment these lines:
+# gem 'langgraphrb', path: '../../../langgraphrb'
+# gem 'langgraphrb_rails', path: '../..'
+# gem 'langsmithrb_rails', path: '../../../langsmithrb_rails'
+
+# For production use, use published gems:
+gem 'langgraphrb', '~> 0.1.2'
+gem 'langgraphrb_rails', '~> 0.0.9'
+gem 'langsmithrb_rails', '~> 0.1.0'
+
+# Other dependencies
+gem 'sidekiq', '~> 7.0'
+gem 'redis', '~> 4.0'
+
+group :development, :test do
+  gem 'debug', platforms: [:mri, :mingw, :x64_mingw]
+  gem 'rspec-rails'
+end
+
+group :development do
+  gem 'web-console'
+end

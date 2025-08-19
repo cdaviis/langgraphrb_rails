@@ -1,0 +1,28 @@
+default: &default
+  store:
+    adapter: active_record
+    options:
+      model: LanggraphRun
+  job:
+    queue: langgraph
+    max_retries: 3
+  error:
+    policy: retry
+    max_retries: 3
+
+development:
+  <<: *default
+
+test:
+  <<: *default
+  store:
+    adapter: memory
+
+production:
+  <<: *default
+  store:
+    adapter: redis
+    options:
+      url: <%= ENV.fetch("REDIS_URL") { "redis://localhost:6379/1" } %>
+      namespace: langgraph
+      ttl: 86400 # 24 hours
